@@ -1,11 +1,17 @@
 # chat-app
 
-Realtime chat app. Monorepo (pnpm workspaces, Node 24, ESM). Run every command from the
-target package with `pnpm -F <name> <script>` — there are no root-level task scripts.
+Realtime chat app. Monorepo (pnpm workspaces, Node 24, ESM).
 
 - `apps/api` — NestJS 11 (Express) + Prisma 7 (SQL Server) backend.
 - `apps/web` — React 19 + Vite + Jotai SPA.
 - `packages/shared` — `@chat-app/shared`: Zod schemas / types shared by api and web.
+
+## Commands
+- Whole workspace (from root): `pnpm run lint | typecheck | test | build`, or
+  `pnpm run check` (all four). Each fans out with `pnpm -r --if-present`.
+- A single package: `pnpm -F <name> <script>` (e.g. `pnpm -F web test`).
+- Quality gates run in two places: `lefthook` pre-push (lint/typecheck/test) and GitHub
+  Actions CI (`.github/workflows/ci.yml`).
 
 ## Rules
 - pnpm is the only package manager (v11, `devEngines` pins it). Never use npm/yarn.
