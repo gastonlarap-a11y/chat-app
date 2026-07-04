@@ -15,4 +15,6 @@ paths:
   `src/generated/prisma/client`, not from `@prisma/client` paths.
 - SQL Server: no Prisma enums (use String + Zod contract in shared); avoid multiple
   cascade paths — relations to `users` are `onDelete: NoAction, onUpdate: NoAction`.
+- SQL Server UNIQUE treats multiple NULLs as duplicates: never make a nullable column
+  `@unique` — give it a non-null default (e.g. `@default(uuid(7))`) instead.
 - Access the DB through the Nest `PrismaModule`/service (DI), not by newing up a client.

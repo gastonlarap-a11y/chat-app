@@ -69,7 +69,9 @@ model Channel {
   type      String   @db.NVarChar(10) // "text" | "dm"
   serverId  String?  @map("server_id") @db.NVarChar(36) // null for DMs
   name      String?  @db.NVarChar(100) // null for DMs
-  dmKey     String?  @unique @map("dm_key") @db.NVarChar(80) // "lowUserId:highUserId", DMs only
+  // "lowUserId:highUserId" for DMs; random uuid default for text channels because
+  // SQL Server UNIQUE treats multiple NULLs as duplicates (no nullable-unique here).
+  dmKey     String   @unique @default(uuid(7)) @map("dm_key") @db.NVarChar(80)
   createdAt DateTime @default(now()) @map("created_at")
   updatedAt DateTime @updatedAt @map("updated_at")
 
