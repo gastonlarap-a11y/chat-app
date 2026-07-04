@@ -7,6 +7,9 @@ Realtime chat app. Monorepo (pnpm workspaces, Node 24, ESM).
 - `packages/shared` — `@chat-app/shared`: Zod schemas / types shared by api and web.
 
 ## Commands
+- Local dev, one command: `pnpm dev` (boots the SQL Server container and api+web in
+  parallel). First time: `pnpm install && pnpm run db:setup && pnpm dev`.
+- DB: `pnpm run db:up | db:down | db:migrate | db:seed | db:setup` (compose + Prisma).
 - Whole workspace (from root): `pnpm run lint | typecheck | test | build`, or
   `pnpm run check` (all four). Each fans out with `pnpm -r --if-present`.
 - A single package: `pnpm -F <name> <script>` (e.g. `pnpm -F web test`).

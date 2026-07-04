@@ -14,7 +14,7 @@ NestJS 11 (Express) backend for the chat app. Prisma 7 ORM, SQL Server datasourc
 - Test: `pnpm -F api test`   ·   Single: `pnpm -F api test -- -t "<name>"`
 - Typecheck: `pnpm -F api typecheck`
 - Lint (check): `pnpm -F api lint`   ·   Autofix: `pnpm -F api lint:fix`
-- Prisma: `pnpm -F api exec prisma generate` · `... prisma migrate dev`
+- Prisma: `pnpm -F api exec prisma generate` · migrate/seed via root `pnpm run db:migrate|db:seed`
 
 ## Rules
 - `DATABASE_URL` is read from `apps/api/.env` (never commit it). Datasource is SQL Server.
