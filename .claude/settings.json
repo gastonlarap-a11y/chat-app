@@ -1,0 +1,22 @@
+{
+  "enabledPlugins": {
+    "nestjs@gaston-plugins": true,
+    "api-design@gaston-plugins": true,
+    "realtime@gaston-plugins": true,
+    "ux@gaston-plugins": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(pnpm install:*)",
+      "Bash(pnpm -F api:*)",
+      "Bash(pnpm -F web:*)",
+      "Bash(pnpm -F @chat-app/shared:*)",
+      "Bash(pnpm -r:*)"
+    ],
+    "deny": [
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(./apps/api/generated/**)"
+    ]
+  }
+}
