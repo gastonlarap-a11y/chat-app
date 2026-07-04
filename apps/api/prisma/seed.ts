@@ -3,9 +3,14 @@
  * Creates two dev users, the "Chat App HQ" lobby with #general / #lfg,
  * and 120 messages in #general to exercise cursor pagination.
  */
+import { PrismaMssql } from '@prisma/adapter-mssql';
 import { PrismaClient } from '../src/generated/prisma/client';
 
-const prisma = new PrismaClient();
+const databaseUrl = process.env['DATABASE_URL'];
+if (!databaseUrl) {
+  throw new Error('DATABASE_URL is required to seed');
+}
+const prisma = new PrismaClient({ adapter: new PrismaMssql(databaseUrl) });
 
 const SEED_MESSAGE_COUNT = 120;
 
