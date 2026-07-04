@@ -11,7 +11,7 @@ Realtime chat app. Monorepo (pnpm workspaces, Node 24, ESM).
   `pnpm run check` (all four). Each fans out with `pnpm -r --if-present`.
 - A single package: `pnpm -F <name> <script>` (e.g. `pnpm -F web test`).
 - Quality gates run in two places: `lefthook` pre-push (lint/typecheck/test) and GitHub
-  Actions CI (`.github/workflows/ci.yml`), plus Claude review on PRs.
+  Actions CI (`.github/workflows/ci.yml`).
 
 ## Rules
 - pnpm is the only package manager (v11, `devEngines` pins it). Never use npm/yarn.
