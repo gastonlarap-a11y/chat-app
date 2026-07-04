@@ -11,6 +11,8 @@ import { validateEnv, type Env } from './config/env';
 import { MessagesModule } from './messages/messages.module';
 import { PresenceModule } from './presence/presence.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { RealtimeModule } from './realtime/realtime.module';
+import { ServersModule } from './servers/servers.module';
 
 @Module({
   imports: [
@@ -29,6 +31,8 @@ import { PrismaModule } from './prisma/prisma.module';
     ChatModule,
     MessagesModule,
     PresenceModule,
+    ServersModule,
+    RealtimeModule,
   ],
   controllers: [AppController],
   providers: [AppService],

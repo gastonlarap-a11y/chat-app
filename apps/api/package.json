@@ -76,12 +76,24 @@
       "ts"
     ],
     "moduleNameMapper": {
+      "^@chat-app/shared$": "<rootDir>/../../../packages/shared/src/index.ts",
       "^(\\.{1,2}/.*)\\.js$": "$1"
     },
     "rootDir": "src",
     "testRegex": ".*\\.spec\\.ts$",
     "transform": {
-      "^.+\\.(t|j)s$": "ts-jest"
+      "^.+\\.(t|j)s$": [
+        "ts-jest",
+        {
+          "isolatedModules": true,
+          "tsconfig": {
+            "module": "commonjs",
+            "moduleResolution": "node",
+            "resolvePackageJsonExports": false,
+            "esModuleInterop": true
+          }
+        }
+      ]
     },
     "collectCoverageFrom": [
       "**/*.(t|j)s"
