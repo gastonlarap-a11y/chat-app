@@ -19,4 +19,10 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    files: ['**/*.{test,spec}.{ts,tsx}', 'vitest.setup.ts'],
+    languageOptions: {
+      globals: globals.vitest,
+    },
+  },
 ])
