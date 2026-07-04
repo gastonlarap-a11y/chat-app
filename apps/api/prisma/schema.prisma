@@ -1,13 +1,111 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 datasource db {
   provider = "sqlserver"
+}
+
+// SQL Server notes (see .claude/rules/prisma.md):
+// - No Prisma enums on SQL Server: type/role/status columns are String, validated by
+//   the Zod contracts in @chat-app/shared.
+// - SQL Server forbids multiple cascade paths: onDelete Cascade only flows
+//   server -> channels -> messages; every relation to users is NoAction.
+
+model User {
+  id         String    @id @default(uuid(7)) @db.NVarChar(36)
+  provider   String    @db.NVarChar(20) // "google" | "dev"
+  providerId String    @map("provider_id") @db.NVarChar(64)
+  email      String?   @db.NVarChar(320)
+  username   String    @db.NVarChar(50)
+  avatarUrl  String?   @map("avatar_url") @db.NVarChar(500)
+  lastSeenAt DateTime? @map("last_seen_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+  updatedAt  DateTime  @updatedAt @map("updated_at")
+
+  ownedServers Server[]
+  memberships  ServerMember[]
+  dmChannels   DmParticipant[]
+  messages     Message[]
+
+  @@unique([provider, providerId])
+  @@map("users")
+}
+
+model Server {
+  id         String   @id @default(uuid(7)) @db.NVarChar(36)
+  name       String   @db.NVarChar(100)
+  inviteCode String   @unique @map("invite_code") @db.NVarChar(12)
+  ownerId    String   @map("owner_id") @db.NVarChar(36)
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  owner    User           @relation(fields: [ownerId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  members  ServerMember[]
+  channels Channel[]
+
+  @@map("servers")
+}
+
+model ServerMember {
+  serverId  String   @map("server_id") @db.NVarChar(36)
+  userId    String   @map("user_id") @db.NVarChar(36)
+  role      String   @default("member") @db.NVarChar(10) // "owner" | "member"
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  server Server @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([serverId, userId])
+  @@index([userId])
+  @@map("server_members")
+}
+
+model Channel {
+  id        String   @id @default(uuid(7)) @db.NVarChar(36)
+  type      String   @db.NVarChar(10) // "text" | "dm"
+  serverId  String?  @map("server_id") @db.NVarChar(36) // null for DMs
+  name      String?  @db.NVarChar(100) // null for DMs
+  dmKey     String?  @unique @map("dm_key") @db.NVarChar(80) // "lowUserId:highUserId", DMs only
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  server       Server?         @relation(fields: [serverId], references: [id], onDelete: Cascade)
+  participants DmParticipant[]
+  messages     Message[]
+
+  @@index([serverId])
+  @@map("channels")
+}
+
+model DmParticipant {
+  channelId String   @map("channel_id") @db.NVarChar(36)
+  userId    String   @map("user_id") @db.NVarChar(36)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([channelId, userId])
+  @@index([userId])
+  @@map("dm_participants")
+}
+
+model Message {
+  // BigInt identity doubles as the keyset-pagination cursor (serialized as string in DTOs).
+  id        BigInt   @id @default(autoincrement())
+  channelId String   @map("channel_id") @db.NVarChar(36)
+  authorId  String   @map("author_id") @db.NVarChar(36)
+  content   String   @db.NVarChar(2000)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  channel Channel @relation(fields: [channelId], references: [id], onDelete: Cascade)
+  author  User    @relation(fields: [authorId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([channelId, id(sort: Desc)])
+  @@map("messages")
 }
