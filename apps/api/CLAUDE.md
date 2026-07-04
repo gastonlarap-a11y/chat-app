@@ -6,7 +6,7 @@ NestJS 11 (Express) backend for the chat app. Prisma 7 ORM, SQL Server datasourc
 - `src/<feature>/` — one Nest module per feature (`chat`, `messages`, `presence`, `auth`);
   `prisma/` module wraps the Prisma client for DI.
 - `src/main.ts` — bootstrap (listens on `PORT`, default 3000).
-- `prisma/schema.prisma` — data model; generated client goes to `generated/prisma`.
+- `prisma/schema.prisma` — data model; generated client goes to `src/generated/prisma`.
 - `test/` — e2e (jest-e2e.json); unit specs are `*.spec.ts` next to their source.
 
 ## Commands (run from repo root)
@@ -19,4 +19,4 @@ NestJS 11 (Express) backend for the chat app. Prisma 7 ORM, SQL Server datasourc
 ## Rules
 - `DATABASE_URL` is read from `apps/api/.env` (never commit it). Datasource is SQL Server.
 - Feature logic goes in its module's service; controllers stay thin.
-- Never hand-edit `generated/prisma`; regenerate after schema changes.
+- Never hand-edit `src/generated/prisma`; regenerate after schema changes.

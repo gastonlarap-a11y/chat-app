@@ -6,7 +6,7 @@ dist/
 *.tsbuildinfo
 
 # Prisma generated client
-apps/api/generated/
+apps/api/src/generated/
 
 # Env & secrets
 .env

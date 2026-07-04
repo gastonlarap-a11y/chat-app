@@ -15,8 +15,10 @@
     ],
     "deny": [
       "Read(./**/.env)",
-      "Read(./**/.env.*)",
-      "Read(./apps/api/generated/**)"
+      "Read(./**/.env.local)",
+      "Read(./**/.env.development)",
+      "Read(./**/.env.production)",
+      "Read(./apps/api/src/generated/**)"
     ]
   }
 }

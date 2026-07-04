@@ -17,7 +17,7 @@ Realtime chat app. Monorepo (pnpm workspaces, Node 24, ESM).
 - pnpm is the only package manager (v11, `devEngines` pins it). Never use npm/yarn.
 - Cross-package contracts (request/response shapes, domain types) live in
   `packages/shared` and are imported as `@chat-app/shared` — never redefine them per app.
-- `apps/api/generated/` (Prisma client) is generated; never edit by hand.
+- `apps/api/src/generated/` (Prisma client) is generated; never edit by hand.
 
 ## Config maintenance
 - If a command documented here fails, a stated convention contradicts the code, or the user

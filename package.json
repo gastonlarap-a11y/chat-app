@@ -5,6 +5,12 @@
   "main": "index.js",
   "packageManager": "pnpm@11.9.0",
   "scripts": {
+    "dev": "pnpm run db:up && pnpm -r --parallel --if-present dev",
+    "db:up": "docker compose up -d db --wait",
+    "db:down": "docker compose down",
+    "db:migrate": "pnpm -F api db:migrate",
+    "db:seed": "pnpm -F api db:seed",
+    "db:setup": "pnpm run db:up && pnpm run db:migrate && pnpm run db:seed",
     "lint": "pnpm -r --if-present lint",
     "typecheck": "pnpm -r --if-present typecheck",
     "test": "pnpm -r --if-present test",
