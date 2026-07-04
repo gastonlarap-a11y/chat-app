@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import { PresenceStatusSchema } from './auth.schema.js';
-import { MemberSchema } from './chat.schema.js';
 import { MessageSchema, SendMessageInputSchema } from './messages.schema.js';
 import type { Message } from './messages.schema.js';
 import type { Member } from './chat.schema.js';
