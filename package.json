@@ -5,7 +5,7 @@
   "main": "index.js",
   "packageManager": "pnpm@11.9.0",
   "scripts": {
-    "dev": "pnpm run db:up && pnpm -r --parallel --if-present dev",
+    "dev": "pnpm run db:up && pnpm -F @chat-app/shared build && pnpm -r --parallel --if-present dev",
     "db:up": "docker compose up -d db --wait",
     "db:down": "docker compose down",
     "db:migrate": "pnpm -F api db:migrate",
