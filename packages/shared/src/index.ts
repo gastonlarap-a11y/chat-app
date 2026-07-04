@@ -1,2 +1,2 @@
-export * from './auth.schema';
-export * from './chat.schema';
+export * from './auth.schema.js';
+export * from './chat.schema.js';

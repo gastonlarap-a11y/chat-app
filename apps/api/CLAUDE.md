@@ -12,7 +12,8 @@ NestJS 11 (Express) backend for the chat app. Prisma 7 ORM, SQL Server datasourc
 ## Commands (run from repo root)
 - Dev: `pnpm -F api start:dev`   ·   Build: `pnpm -F api build`
 - Test: `pnpm -F api test`   ·   Single: `pnpm -F api test -- -t "<name>"`
-- Lint (autofix): `pnpm -F api lint`
+- Typecheck: `pnpm -F api typecheck`
+- Lint (check): `pnpm -F api lint`   ·   Autofix: `pnpm -F api lint:fix`
 - Prisma: `pnpm -F api exec prisma generate` · `... prisma migrate dev`
 
 ## Rules

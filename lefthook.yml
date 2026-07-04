@@ -1,0 +1,11 @@
+# Local quality gates. Runs the same checks CI does, before code leaves the machine.
+# Install hooks with `pnpm install` (triggers the `prepare` script) or `lefthook install`.
+pre-push:
+  parallel: true
+  commands:
+    lint:
+      run: pnpm run lint
+    typecheck:
+      run: pnpm run typecheck
+    test:
+      run: pnpm run test

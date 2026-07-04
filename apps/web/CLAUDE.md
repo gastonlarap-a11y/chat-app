@@ -10,7 +10,8 @@ shares contracts through `@chat-app/shared`.
 ## Commands (run from repo root)
 - Dev: `pnpm -F web dev`   ·   Build: `pnpm -F web build` (runs `tsc -b` then `vite build`)
 - Test: `pnpm -F web test` (Vitest, single run)   ·   Watch: `pnpm -F web test:watch`
-- Lint: `pnpm -F web lint`
+- Typecheck: `pnpm -F web typecheck`
+- Lint: `pnpm -F web lint`   ·   Autofix: `pnpm -F web lint:fix`
 
 ## Rules
 - This is a Vite SPA, not Next.js — no server components, no app router, no `next/*` APIs.
