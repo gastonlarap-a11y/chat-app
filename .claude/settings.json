@@ -1,9 +1,6 @@
 {
   "enabledPlugins": {
-    "nestjs@gaston-plugins": true,
-    "api-design@gaston-plugins": true,
-    "realtime@gaston-plugins": true,
-    "ux@gaston-plugins": true
+    "typescript-lsp@claude-plugins-official": true
   },
   "permissions": {
     "allow": [
