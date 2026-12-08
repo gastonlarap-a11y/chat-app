@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # chat-app
 
 Realtime chat app. Monorepo (pnpm workspaces, Node 24, ESM).
@@ -27,5 +29,3 @@ Realtime chat app. Monorepo (pnpm workspaces, Node 24, ESM).
   corrects the same thing twice: propose the exact CLAUDE.md/rules edit in that session.
 - New repeated procedure → propose a `.claude/skills/` entry; new language/area convention →
   a `paths:`-scoped rule in `.claude/rules/` — never more always-loaded lines.
-- After structural changes (new package, framework migration, tooling swap), re-run
-  `/setup-project audit`.
